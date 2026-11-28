@@ -58,6 +58,7 @@
       <li><b>LAB 01:</b> nazwa projektu (spizarnia), konta zespołu w data.sql, wersja z numerami indeksów, wizytówka projektu</li>
       <li><b>LAB 02:</b> tabele pantry_item (produkty w spiżarni), shopping_list_item (lista zakupów) i household (gospodarstwo domowe z adresem @Embedded); enumy Unit i StorageLocation; dane startowe w data.sql</li>
       <li><b>LAB 03:</b> relacje między tabelami: produkty, lista zakupów i domownicy należą do gospodarstwa (@ManyToOne / @OneToMany), domownik ma jedno konto użytkownika (@OneToOne), produkty mają etykiety (@ManyToMany, tabela pantry_item_tag); nowe tabele household_member i tag; repozytorium PantryItemRepository z zapytaniem przez relację; diagram w SCHEMAT.md</li>
+      <li><b>LAB 04:</b> pytania inwestora jako zapytania repozytoriów: domownicy gospodarstwa od najwcześniej dołączonego (zapytanie pochodne przez relację, HouseholdMemberRepository), gospodarstwa z produktami kończącymi ważność (@Query z join, HouseholdRepository), zestawienie niekupionych pozycji i ich szacowanej kwoty dla każdego gospodarstwa (group by z projekcją ShoppingSummary, ShoppingListItemRepository); testy @DataJpaTest do każdego pytania</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
