@@ -2,6 +2,7 @@ package pl.wsb.spizarnia.shopping.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.wsb.spizarnia.household.entity.Household;
 import pl.wsb.spizarnia.household.repository.HouseholdRepository;
 import pl.wsb.spizarnia.shopping.dto.*;
 import pl.wsb.spizarnia.shopping.entity.ShoppingListItem;
@@ -23,6 +24,20 @@ public class ShoppingListItemService {
     }
 
     // ===== Damian =====
+
+    public List<ShoppingListItemResponseDTO> all() {
+        return shoppingList.findAll().stream().map(ShoppingListItemResponseDTO::from).toList();
+    }
+
+    @Transactional
+    public ShoppingListItemResponseDTO add(NewShoppingListItemRequestDTO request) {
+        Household household = households.findById(request.getHouseholdId())
+                .orElseThrow(() -> new HouseholdNotFoundException(request.getHouseholdId()));
+        // null: nowa pozycja nie uzupełnia żadnego produktu ze spiżarni
+        ShoppingListItem saved = shoppingList.save(new ShoppingListItem(request.getProductName(), request.getQuantity(),
+                request.getUnit(), request.getEstimatedPrice(), household, null));
+        return ShoppingListItemResponseDTO.from(saved);
+    }
 
     // ===== Paulina =====
 
