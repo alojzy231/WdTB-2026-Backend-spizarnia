@@ -1,6 +1,5 @@
 package pl.wsb.spizarnia.shopping.web;
 
-import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -48,8 +47,8 @@ class ShoppingListItemByIdAndSummaryTest {
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.status").value(404))
-                .andExpect(jsonPath("$.title").isNotEmpty())
-                .andExpect(jsonPath("$.detail").value(containsString("999")));
+                .andExpect(jsonPath("$.title").value("Nie znaleziono pozycji"))
+                .andExpect(jsonPath("$.detail").value("Pozycja listy zakupów 999 nie istnieje"));
     }
 
     @Test
