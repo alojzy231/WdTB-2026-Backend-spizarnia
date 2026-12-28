@@ -3,6 +3,7 @@ package pl.wsb.spizarnia.shopping.web;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import pl.wsb.spizarnia.shopping.application.*;
 
 /** Wspólna obsługa błędów API: wyjątek z serwisu → odpowiedź ProblemDetail z właściwym kodem HTTP. */
@@ -12,6 +13,13 @@ public class ApiErrors {
     // ===== Damian =====
 
     // ===== Paulina =====
+
+    /** Zła wartość parametru w adresie, np. /abc zamiast numeru. */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ProblemDetail wrongParameter(MethodArgumentTypeMismatchException exception) {
+        return problem(HttpStatus.BAD_REQUEST, "Nieprawidłowy parametr",
+                "Parametr " + exception.getName() + " ma nieprawidłową wartość: " + exception.getValue());
+    }
 
     // ===== Cezary =====
 

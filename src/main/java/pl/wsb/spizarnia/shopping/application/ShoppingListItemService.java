@@ -26,6 +26,16 @@ public class ShoppingListItemService {
 
     // ===== Paulina =====
 
+    /** Jedna pozycja; gdy jej nie ma, find zgłasza to wyjątkiem (404). */
+    public ShoppingListItemResponseDTO byId(Long id) {
+        return ShoppingListItemResponseDTO.from(find(id));
+    }
+
+    /** Raport P3: pozycje liczy i sumuje baza (GROUP BY), serwis tylko zamienia wynik na DTO. */
+    public List<ShoppingSummaryResponseDTO> unpurchasedSummary() {
+        return shoppingList.unpurchasedSummary().stream().map(ShoppingSummaryResponseDTO::from).toList();
+    }
+
     // ===== Cezary =====
 
     // ===== wspólne =====
