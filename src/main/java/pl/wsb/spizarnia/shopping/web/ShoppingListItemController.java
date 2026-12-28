@@ -23,6 +23,21 @@ public class ShoppingListItemController {
 
     // ===== Damian =====
 
+    // GET /api/shopping-list-items → 200 i lista
+    @GetMapping
+    public List<ShoppingListItemResponseDTO> all() {
+        return service.all();
+    }
+
+    // POST /api/shopping-list-items → 201 i nagłówek Location; 400 przy błędach walidacji, 404 bez gospodarstwa
+    @PostMapping
+    public ResponseEntity<ShoppingListItemResponseDTO> add(@Valid @RequestBody NewShoppingListItemRequestDTO request) {
+        ShoppingListItemResponseDTO saved = service.add(request);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}").buildAndExpand(saved.getId()).toUri();
+        return ResponseEntity.created(location).body(saved);
+    }
+
     // ===== Paulina =====
 
     // ===== Cezary =====

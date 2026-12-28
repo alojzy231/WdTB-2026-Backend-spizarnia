@@ -11,6 +11,11 @@ public class ApiErrors {
 
     // ===== Damian =====
 
+    @ExceptionHandler(HouseholdNotFoundException.class)
+    public ProblemDetail householdNotFound(HouseholdNotFoundException exception) {
+        return problem(HttpStatus.NOT_FOUND, "Nie znaleziono gospodarstwa", exception.getMessage());
+    }
+
     // ===== Paulina =====
 
     // ===== Cezary =====
