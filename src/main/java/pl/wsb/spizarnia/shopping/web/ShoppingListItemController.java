@@ -40,6 +40,17 @@ public class ShoppingListItemController {
 
     // ===== Paulina =====
 
+    @GetMapping("/{id}")
+    public ShoppingListItemResponseDTO byId(@PathVariable Long id) {
+        return service.byId(id);
+    }
+
+    // stały adres ma pierwszeństwo przed /{id}, więc raport nie jest mylony z numerem pozycji
+    @GetMapping("/unpurchased-summary")
+    public List<ShoppingSummaryResponseDTO> unpurchasedSummary() {
+        return service.unpurchasedSummary();
+    }
+
     // ===== Cezary =====
 
     // ===== wspólne =====
